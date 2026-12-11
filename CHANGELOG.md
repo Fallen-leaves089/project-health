@@ -5,6 +5,7 @@
 - 增加 MiniMax-M3.1-Flash 审计决策协议和一次性聚合状态探针，避免只读检查退化为整棵技能树静态扫描。
 - 记录用户在 OpenCode + `MiniMax-M3.1-Flash` 中的 2026-12-07 一手实测及其 `observed` 证据等级。
 - 功能分支 push 不再重复启动完整验证；PR 矩阵串行使用 macOS runner，合并到 `main` 后继续运行主分支回归。
+- `main` push 只运行 Linux/Windows 验证；macOS runner 仅用于 PR 门禁，避免主分支徽章被排队超时污染。
 
 ## 1.5.1 - 2026-11-26
 
