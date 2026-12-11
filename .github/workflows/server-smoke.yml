@@ -22,8 +22,8 @@ permissions:
 
 jobs:
   linux:
-    name: Linux server / Ubuntu 24.04
-    runs-on: ubuntu-24.04
+    name: Linux server / hosted baseline
+    runs-on: ${{ vars.LINUX_SERVER_RUNNER || 'ubuntu-24.04' }}
     timeout-minutes: 10
     steps:
       - name: Check out repository
@@ -37,8 +37,8 @@ jobs:
         run: bash tests/server-smoke.sh
 
   windows-server-hosted:
-    name: Windows Server / windows-latest (hosted)
-    runs-on: windows-latest
+    name: Windows Server / hosted baseline
+    runs-on: ${{ vars.WINDOWS_SERVER_RUNNER || 'windows-latest' }}
     timeout-minutes: 10
     steps:
       - name: Check out repository

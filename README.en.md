@@ -152,7 +152,19 @@ project-health/
 
 ## Platform support
 
-The core skill uses only Markdown and Git commands. It works on Windows 10/11, Windows Server 2019/2022+, macOS / Linux + Python 3.9+, and WSL2. On macOS it loads standing guidance for Apple Silicon / Rosetta, dual Homebrew prefixes, BSD tools, APFS, Gatekeeper/TCC, launchd, and Docker architecture. Intel Macs and Rosetta sessions can still receive a generic read-only review, but native build, signing, performance, and container-architecture conclusions are marked as uncovered. Server coverage includes Windows Server IIS, services, NTFS/SMB, AD/Kerberos, SQL Server, certificates, patching, and clusters, plus Linux systemd, permissions, SELinux/AppArmor, disk, OOM, firewall, NTP, package management, and rollback. The Python verifier uses only the standard library and needs no network access. `windows-latest` in CI provides Windows Server 2025; the hosted job enforces a Server OS and IIS and covers services, IIS, SMB, firewall, SQL tooling, certificates, patching, and scheduled tasks. A self-hosted runner with the repository variable `ENABLE_WINDOWS_SERVER_SMOKE=true` is needed only for domain/GPO/SPN, WinRM listener, and failover-cluster checks absent from the hosted image; that job runs only on a main-branch push or a manual `workflow_dispatch`, never on a pull request. You can also run the server checks manually with `REQUIRE_WINDOWS_SERVER=1`.
+The core skill uses only Markdown and Git commands. It works on Windows 10/11, Windows Server 2019/2022+, macOS / Linux + Python 3.9+, and WSL2. On macOS it loads standing guidance for Apple Silicon / Rosetta, dual Homebrew prefixes, BSD tools, APFS, Gatekeeper/TCC, launchd, and Docker architecture. Intel Macs and Rosetta sessions can still receive a generic read-only review, but native build, signing, performance, and container-architecture conclusions are marked as uncovered. Server coverage includes Windows Server IIS, services, NTFS/SMB, AD/Kerberos, SQL Server, certificates, patching, and clusters, plus Linux systemd, permissions, SELinux/AppArmor, disk, OOM, firewall, NTP, package management, and rollback. The Python verifier uses only the standard library and needs no network access.
+
+Runner labels can be overridden with repository Actions variables. If a variable is unset, the workflow uses the default below. Check names remain stable by platform and Python version rather than changing with the runner label.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `LINUX_RUNNER` | `ubuntu-24.04` | Linux package verification |
+| `WINDOWS_RUNNER` | `windows-latest` | Windows package verification |
+| `MACOS_RUNNER` | `macos-latest` | macOS package verification |
+| `LINUX_SERVER_RUNNER` | `ubuntu-24.04` | Linux server smoke checks |
+| `WINDOWS_SERVER_RUNNER` | `windows-latest` | Hosted Windows Server smoke checks |
+
+GitHub's current `windows-latest` hosted image is Windows Server 2025. The hosted job enforces a Server OS and IIS and covers services, IIS, SMB, firewall, SQL tooling, certificates, patching, and scheduled tasks; an image upgrade or a different `WINDOWS_SERVER_RUNNER` must still satisfy those constraints or the job fails. A self-hosted runner with the repository variable `ENABLE_WINDOWS_SERVER_SMOKE=true` is needed only for domain/GPO/SPN, WinRM listener, and failover-cluster checks absent from the hosted image; that job runs only on a main-branch push or a manual `workflow_dispatch`, never on a pull request. You can also run the server checks manually with `REQUIRE_WINDOWS_SERVER=1`.
 
 ## Self-check
 
