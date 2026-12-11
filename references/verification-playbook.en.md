@@ -148,15 +148,15 @@ Choose the negative case carefully:
 
 ## 10. Coverage boundaries and untested items
 
-> As of **2026-11-26 / 1.5.1 local validation boundary**. GitHub CI evidence must be added after pushing. This is the current acceptance boundary, not a list of known defects. A result counts as "tested" only when the check was actually executed and its result was inspected. A `SKIP`, a missing tool, a skipped job, or a check that only verified a tool's help or enumeration output must be classified as **untested / uncovered**. Untested does not mean broken, and it must never be reported as passed. A green package verifier, contract suite, or CI run also does not prove that real agent behavior has been validated.
+> As of **2026-12-12 / 1.5.2 validation boundary**. This is the current acceptance boundary, not a list of known defects. A result counts as "tested" only when the check was actually executed and its result was inspected. A `SKIP`, a missing tool, a skipped job, or a check that only verified a tool's help or enumeration output must be classified as **untested / uncovered**. Untested does not mean broken, and it must never be reported as passed. A green package verifier, contract suite, or CI run also does not prove that real agent behavior has been validated.
 
 ### 10.1 Current public evidence
 
 | Environment | Actual result | Evidence |
 |---|---|---|
-| GitHub Actions `Verify package` | Historical v1.4.8 result: Ubuntu 24.04, `macos-latest`, and Windows Server 2025 all passed on Python 3.9 and 3.12; Windows also ran the PowerShell 5.1 and 7 package verifiers. v1.5.1 has not yet been recorded after pushing | [run 43792286318](https://github.com/Fallen-leaves089/project-health/actions/runs/43792286318) |
+| GitHub Actions `Verify package` | v1.5.2 release baseline (PR #38): Ubuntu 24.04, `macos-latest`, and Windows all passed on Python 3.9 and 3.12; Windows also ran the PowerShell 5.1 and 7 package verifiers. Local package verification and contract tests cover the release metadata changes. Main-branch pushes run Linux/Windows, while pull requests and manual verification cover macOS | [run 48867529065](https://github.com/Fallen-leaves089/project-health/actions/runs/48867529065) |
 | GitHub Actions `Verify server playbooks` | Linux `pass=61 skip=7 fail=0 systemd=1`; hosted Windows Server `Windows Server: True` and `pass=33 skip=6 fail=0`; the self-hosted roles job was `skipped` | [run 43792286327](https://github.com/Fallen-leaves089/project-health/actions/runs/43792286327) |
-| Local Windows 11 | The current worktree passed all 87 Python 3.10 tests plus the Python and PowerShell package verifiers; package verification covered 90 text files | Maintainer local run from this round, not public CI |
+| Local Windows 11 | The current worktree passed all 90 Python 3.10 tests plus the Python and PowerShell package verifiers; Python package verification covered 94 text files, including 50 Markdown files | Maintainer local run from this round, not public CI |
 | Ubuntu 24.04 containers | Python 3.9 and 3.12 each passed 52 tests with 11 skips; run before 1.4.4 and not rerun for 1.4.5 | Maintainer historical record |
 
 ### 10.2 Untested or uncovered

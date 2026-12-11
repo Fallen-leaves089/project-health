@@ -1,11 +1,20 @@
 # Changelog
 
-## Unreleased
+## 1.5.2 - 2026-12-12
+
+### 中文
 
 - 增加 MiniMax-M3.1-Flash 审计决策协议和一次性聚合状态探针，避免只读检查退化为整棵技能树静态扫描。
 - 记录用户在 OpenCode + `MiniMax-M3.1-Flash` 中的 2026-12-07 一手实测及其 `observed` 证据等级。
-- 功能分支 push 不再重复启动完整验证；PR 矩阵串行使用 macOS runner，合并到 `main` 后继续运行主分支回归。
-- `main` push 只运行 Linux/Windows 验证；macOS 的 Python 3.9/3.12 在 PR 和手动验证中按顺序运行，避免主分支徽章和 matrix 调度被排队超时污染。
+- 对齐 GitHub About、Topics、Download 徽章、Release 附件标签和中英文 README 的产品族说明。
+- 功能分支 push 不再重复启动完整验证；PR 和手动验证运行 macOS，`main` push 只运行 Linux/Windows，并让 macOS Python 3.9/3.12 按顺序执行，避免 runner 排队超时污染主分支徽章。
+
+### English
+
+- Add the MiniMax-M3.1-Flash audit decision protocol and aggregate status probe, preventing read-only audits from degrading into full skill-tree scans.
+- Record the user's direct OpenCode + `MiniMax-M3.1-Flash` observation from 2026-12-07 at the `observed` evidence level.
+- Align the GitHub About text, Topics, Download badge, release asset labels, and Chinese/English README family positioning.
+- Stop duplicate feature-branch verification; run macOS on pull requests and manual verification, keep main-branch pushes on Linux/Windows, and sequence macOS Python 3.9/3.12 to avoid runner queue timeouts affecting the main badge.
 
 ## 1.5.1 - 2026-11-26
 
