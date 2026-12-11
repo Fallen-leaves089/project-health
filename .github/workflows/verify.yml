@@ -13,7 +13,6 @@ permissions:
 jobs:
   verify:
     name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
-    if: github.event_name != 'push' || matrix.os != 'macos-latest'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
@@ -23,7 +22,6 @@ jobs:
         os:
           - ubuntu-24.04
           - windows-latest
-          - macos-latest
         python-version:
           - "3.9"
           - "3.12"
@@ -58,3 +56,37 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: .\scripts\verify-package.ps1
+
+  verify_macos:
+    name: macos-latest / Python ${{ matrix.python-version }}
+    if: github.event_name != 'push'
+    runs-on: macos-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        python-version:
+          - "3.9"
+          - "3.12"
+
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify package (Python)
+        run: python scripts/verify_package.py
+
+      - name: Run contract tests
+        run: python -B -m unittest discover -s tests -p "test_*.py"
