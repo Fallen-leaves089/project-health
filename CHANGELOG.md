@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- 增加 MiniMax-M3.1-Flash 审计决策协议和一次性聚合状态探针，避免只读检查退化为整棵技能树静态扫描。
+- 记录用户在 OpenCode + `MiniMax-M3.1-Flash` 中的 2026-12-07 一手实测及其 `observed` 证据等级。
+
 ## 1.5.1 - 2026-11-26
 
 ### 中文
