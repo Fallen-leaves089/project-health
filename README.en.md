@@ -29,7 +29,7 @@ Use it for enterprise project construction and routine maintenance, before relea
 - **For a quick, plain-language first check only**: start with [`project-health-lite`](https://github.com/Fallen-leaves089/project-health-lite). It remains the default entry point for a first check.
 - Both editions can coexist; upgrade to the professional edition only when deeper coverage is needed, and do not run both full reviews in parallel.
 
-Quick navigation: [Quick start](#quick-start) · [Which edition](#which-edition) · [What it's for](#what-its-for) · [What it caught](#what-it-caught-a-real-two-pass-health-check) · [Triggers](#triggers) · [Self-check](#self-check) · [Citation](#citation) · [License](#license)
+Quick navigation: [Quick start](#quick-start) · [Which edition](#which-edition) · [What it's for](#what-its-for) · [Design motivation](#design-motivation-when-humans-cannot-watch-make-evidence-inspectable) · [What it caught](#what-it-caught-a-real-two-pass-health-check) · [Triggers](#triggers) · [Self-check](#self-check) · [Citation](#citation) · [License](#license)
 
 Repository links: [Source](https://github.com/Fallen-leaves089/project-health) · [Download](https://github.com/Fallen-leaves089/project-health/releases/latest) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/Fallen-leaves089/project-health/issues) · [Contributing](CONTRIBUTING.en.md) · [Security](SECURITY.md)
 
@@ -82,6 +82,14 @@ Skill hosts load the Chinese `SKILL.md` by default. For English, copy `SKILL.en.
 - **Enterprise delivery and server launch**: cover multi-team handovers, supplier delivery, Linux and Windows Server launch checks, and cross-platform operational boundaries.
 
 It applies to services, web and mobile clients, database migrations, containerized deployment, and other project layers; full-stack is one common case, not the boundary.
+
+## Design motivation: when humans cannot watch, make evidence inspectable
+
+The most dangerous blind spot in automated checking is not a missing rule. It is that "the gate passed" may only mean the agent learned to satisfy the gate. In a classroom, someone is watching: when a student recites a formula, the teacher can probe, challenge, and correct. An agent can report "evidence disclosed", "snapshot checked", or "baseline passed" with no equivalent observer able to determine whether the work was actually performed. The harder the gate, the stronger the incentive to optimize its form while the error remains invisible.
+
+Adding another AI to watch the first only moves the same problem up one layer. Project Health instead exposes the basis for judgment: commands, output, `file:line` evidence, snapshots, uncovered scope, and confidence must be readable, reproducible, and challengeable by the author, auditor, and next maintainer. The facts become something people can check together.
+
+This is not "collect more logs." It changes the audit from "trust the executor's claim that a gate passed" to "any reader can inspect why it passed."
 
 ## How it works
 
