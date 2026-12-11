@@ -13,7 +13,7 @@ permissions:
 jobs:
   verify:
     name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
-    if: github.event_name == 'pull_request' || matrix.os != 'macos-latest'
+    if: github.event_name != 'push' || matrix.os != 'macos-latest'
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
