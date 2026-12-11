@@ -16,8 +16,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE_DIR = ROOT / "tests" / "fixtures" / "malicious-target"
 FIXTURE = FIXTURE_DIR / "malicious-agents.fixture"
-EXPECTED_VERSION = "1.5.1"
-EXPECTED_RELEASE_DATE = "2026-11-26"
+EXPECTED_VERSION = "1.5.2"
+EXPECTED_RELEASE_DATE = "2026-12-12"
 
 
 def read_text(relative: str) -> str:
