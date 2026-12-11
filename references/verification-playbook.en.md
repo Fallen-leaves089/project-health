@@ -163,8 +163,8 @@ Choose the negative case carefully:
 
 | Scope | Current evidence | Why it is untested | Environment needed to close it |
 |---|---|---|---|
-| Windows Server 2019/2022 | Server smoke ran only on Windows Server 2025 | Hosted `windows-latest` does not provide 2019/2022 | A real VM or runner with the target version |
-| Windows 10 | The local machine is Windows 11; hosted `windows-latest` is Server 2025 | No Windows 10 environment | A Windows 10 machine/VM, rerun with PowerShell 5.1 |
+| Windows Server 2019/2022 | Server smoke ran only on Windows Server 2025 | The default hosted Windows runner does not provide 2019/2022 | A real VM or runner with the target version |
+| Windows 10 | The local machine is Windows 11; the default hosted runner is currently Server 2025 | No Windows 10 environment | A Windows 10 machine/VM, rerun with PowerShell 5.1 |
 | Domain controller, AD, Kerberos, GPO, SPN | `klist.exe` returned nonzero; domain controller, GPO, and SPN checks were skipped | The runner is not domain-joined and has no domain account | A domain-joined Windows host, reachable domain controller, and read-only test account |
 | WinRM listener | `winrm` is absent; the self-hosted roles job was skipped | The hosted image lacks `winrm` and no self-hosted runner is configured | A Windows Server runner with WinRM enabled, read-only listener enumeration and `Test-WSMan` |
 | Failover cluster | The `FailoverClusters` module is absent; cluster checks were skipped | The hosted image has no cluster module or cluster node | A Windows Server node with the failover-cluster feature installed |
@@ -180,7 +180,7 @@ Choose the negative case carefully:
 
 ### 10.3 Gate boundaries
 
-- GitHub branch protection was not rechecked over the network this round. The prior record lists the six `Verify package` matrix jobs (Ubuntu, macOS, and Windows, each on Python 3.9 and 3.12) as required, with strict status checks and administrators enforced too; use the live GitHub configuration before pushing.
+- Required checks use the stable names `Linux / Python 3.9`, `Linux / Python 3.12`, `Windows / Python 3.9`, `Windows / Python 3.12`, `macOS / Python 3.9`, and `macOS / Python 3.12`, with strict status checks and administrators enforced too. Hosted runner labels are overridden by repository Actions variables, with defaults documented in the README; changing an image or label does not change the required check contexts. Use the live GitHub configuration before pushing.
 - `Verify server playbooks` is path-filtered and is not a required check; its self-hosted roles job can also report `skipped`. A green pull request therefore does not by itself prove that server smoke ran.
 - When a report reaches one of the rows above, cite the untested reason and the closing condition. After a rerun, update the date, version, and actual evidence; do not keep using a historical skip as the current result.
 

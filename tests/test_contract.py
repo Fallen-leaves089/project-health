@@ -658,6 +658,44 @@ class UntrustedTargetContractTests(unittest.TestCase):
             workflow,
         )
 
+    def test_ci_runner_labels_are_overridable_and_check_names_are_stable(self) -> None:
+        workflow = read_text(".github/workflows/verify.yml")
+        for phrase in (
+            "name: Linux / Python ${{ matrix.python-version }}",
+            "name: Windows / Python ${{ matrix.python-version }}",
+            "name: macOS / Python 3.9",
+            "name: macOS / Python 3.12",
+            "runs-on: ${{ vars.LINUX_RUNNER || 'ubuntu-24.04' }}",
+            "runs-on: ${{ vars.WINDOWS_RUNNER || 'windows-latest' }}",
+            "runs-on: ${{ vars.MACOS_RUNNER || 'macos-latest' }}",
+        ):
+            with self.subTest(workflow="verify", phrase=phrase):
+                self.assertIn(phrase, workflow)
+        self.assertNotIn("name: ${{ matrix.os }}", workflow)
+        self.assertNotIn("runs-on: windows-latest", workflow)
+
+        server_workflow = read_text(".github/workflows/server-smoke.yml")
+        for phrase in (
+            "name: Linux server / hosted baseline",
+            "name: Windows Server / hosted baseline",
+            "runs-on: ${{ vars.LINUX_SERVER_RUNNER || 'ubuntu-24.04' }}",
+            "runs-on: ${{ vars.WINDOWS_SERVER_RUNNER || 'windows-latest' }}",
+        ):
+            with self.subTest(workflow="server-smoke", phrase=phrase):
+                self.assertIn(phrase, server_workflow)
+
+        for relative in ("README.md", "README.en.md"):
+            content = read_text(relative)
+            for variable in (
+                "LINUX_RUNNER",
+                "WINDOWS_RUNNER",
+                "MACOS_RUNNER",
+                "LINUX_SERVER_RUNNER",
+                "WINDOWS_SERVER_RUNNER",
+            ):
+                with self.subTest(relative=relative, variable=variable):
+                    self.assertIn(f"`{variable}`", content)
+
     def test_commercial_templates_cover_international_customers(self) -> None:
         chinese_expectations = {
             "commercial/README.md": (
@@ -802,10 +840,14 @@ class UntrustedTargetContractTests(unittest.TestCase):
                 self.assertIn(phrase, windows)
 
         workflow = read_text(".github/workflows/server-smoke.yml")
+        push_trigger = workflow.split("push:", 1)[1].split("pull_request:", 1)[0]
+        self.assertIn("branches:", push_trigger)
+        self.assertIn("- main", push_trigger)
         for phrase in (
-            "ubuntu-24.04",
-            "Windows Server / windows-latest (hosted)",
-            "windows-latest",
+            "name: Linux server / hosted baseline",
+            "vars.LINUX_SERVER_RUNNER || 'ubuntu-24.04'",
+            "name: Windows Server / hosted baseline",
+            "vars.WINDOWS_SERVER_RUNNER || 'windows-latest'",
             "REQUIRE_WINDOWS_SERVER",
             "REQUIRE_IIS",
             "bash tests/server-smoke.sh",
@@ -818,13 +860,15 @@ class UntrustedTargetContractTests(unittest.TestCase):
         self.assertNotIn("Windows client", workflow)
 
         readme_zh = read_text("README.md")
-        self.assertIn("`windows-latest` 实际提供 Windows Server 2025", readme_zh)
+        self.assertIn("平台标签可用仓库 Actions 变量覆盖", readme_zh)
+        self.assertIn("`WINDOWS_SERVER_RUNNER`", readme_zh)
         self.assertIn("托管作业会强制校验 Server OS 与 IIS", readme_zh)
         self.assertNotIn("`windows-latest` 只代表 Windows 客户端", readme_zh)
 
         readme_en = read_text("README.en.md")
-        self.assertIn("`windows-latest` in CI provides Windows Server 2025", readme_en)
-        self.assertIn("the hosted job enforces a Server OS and IIS", readme_en)
+        self.assertIn("Runner labels can be overridden with repository Actions variables", readme_en)
+        self.assertIn("`WINDOWS_SERVER_RUNNER`", readme_en)
+        self.assertIn("hosted job enforces a Server OS and IIS", readme_en)
         self.assertNotIn("represents a Windows client only", readme_en)
 
         hosted_job = workflow.split("windows-server-hosted:", 1)[1].split(

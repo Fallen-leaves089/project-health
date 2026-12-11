@@ -163,8 +163,8 @@
 
 | 范围 | 当前已知证据 | 为什么未测试 | 补测所需环境 |
 |---|---|---|---|
-| Windows Server 2019/2022 | 只在 Windows Server 2025 上执行了服务器冒烟 | 托管 `windows-latest` 不提供 2019/2022 | 对应版本的真实 VM 或 runner |
-| Windows 10 | 本地为 Windows 11；云端 `windows-latest` 是 Server 2025 | 没有 Windows 10 环境 | Windows 10 真机/VM，使用 PowerShell 5.1 复跑 |
+| Windows Server 2019/2022 | 只在 Windows Server 2025 上执行了服务器冒烟 | 默认托管 Windows runner 不提供 2019/2022 | 对应版本的真实 VM 或 runner |
+| Windows 10 | 本地为 Windows 11；云端默认托管 runner 当前是 Server 2025 | 没有 Windows 10 环境 | Windows 10 真机/VM，使用 PowerShell 5.1 复跑 |
 | 域控、AD、Kerberos、GPO、SPN | `klist.exe` 返回非零；域控查询、GPO、SPN 均被跳过 | runner 未加入域，也没有域账号 | 已加入域的 Windows 主机、可达域控和只读测试账号 |
 | WinRM 监听器 | `winrm` 不存在；自建 roles 作业被跳过 | 托管镜像没有 `winrm`，自建 runner 未配置 | 启用 WinRM 的 Windows Server runner，只读枚举监听器和 `Test-WSMan` |
 | 故障转移集群 | `FailoverClusters` 模块不存在，集群检查被跳过 | 托管镜像没有集群模块或集群节点 | 安装了故障转移集群功能的 Windows Server 节点 |
@@ -180,7 +180,7 @@
 
 ### 10.3 门禁边界
 
-- 本轮未联网复核 GitHub 分支保护。此前记录显示必需检查为六个 `Verify package` 矩阵作业（Ubuntu、macOS、Windows × Python 3.9/3.12），并启用严格状态检查和管理员同样受约束；推送前应以 GitHub 实际配置为准。
+- 必需检查使用稳定名称 `Linux / Python 3.9`、`Linux / Python 3.12`、`Windows / Python 3.9`、`Windows / Python 3.12`、`macOS / Python 3.9`、`macOS / Python 3.12`，并启用严格状态检查和管理员同样受约束。托管 runner 标签由仓库 Actions 变量覆盖，默认值见 README；改变镜像或标签不会改变必需检查 context。推送前仍应以 GitHub 实际配置为准。
 - `Verify server playbooks` 受路径过滤，且没有加入 required checks；它的自建 roles 作业还可能显示 `skipped`。因此 PR 全绿不能单独证明服务器冒烟已经执行。
 - 遇到上表环境时，报告中引用对应的未覆盖原因和补测条件；补测完成后更新本节日期、版本和实际证据，不要把历史跳过结果继续当作当前结果。
 

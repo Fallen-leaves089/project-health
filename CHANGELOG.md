@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### 中文
+
+- 将 CI 必需检查名称与 runner 镜像标签解耦，改用固定平台名称；托管 runner 可通过仓库 Actions 变量覆盖，未配置时使用原有默认镜像。
+- 服务器冒烟的功能分支验证只由 PR 触发，避免同一次提交被 `push` 和 `pull_request` 重复执行。
+- Windows Server 冒烟继续在运行时校验 Server OS 和 IIS，避免 `windows-latest` 镜像升级后把错误环境误报为通过。
+
+### English
+
+- Decouple required CI check names from runner image labels and use stable platform names. Hosted runners can be overridden with repository Actions variables and fall back to the existing defaults when unset.
+- Trigger feature-branch server smoke only from pull requests so a single commit is not run twice through both `push` and `pull_request`.
+- Keep runtime Server OS and IIS assertions in the Windows Server smoke job so a `windows-latest` image change cannot be reported as a successful server check by assumption.
+
 ## 1.5.2 - 2026-12-12
 
 ### 中文
