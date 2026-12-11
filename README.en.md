@@ -5,7 +5,7 @@
 [![Author](https://img.shields.io/badge/author-fallen--leaves-181717?logo=github&logoColor=white)](https://github.com/Fallen-leaves089)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--8897--4831-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0005-8897-4831)
 [![License](https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-orange.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Fallen-leaves089/project-health?label=release)](https://github.com/Fallen-leaves089/project-health/releases/latest)
+[![Download](https://img.shields.io/github/v/release/Fallen-leaves089/project-health?label=download)](https://github.com/Fallen-leaves089/project-health/releases/latest)
 [![Verify](https://img.shields.io/github/actions/workflow/status/Fallen-leaves089/project-health/verify.yml?branch=main&label=verify&logo=github)](https://github.com/Fallen-leaves089/project-health/actions/workflows/verify.yml)
 [![Python](https://img.shields.io/badge/validation-Python%203.9%2B-blue?logo=python&logoColor=white)](#self-check)
 [![Preprint DOI](https://img.shields.io/badge/Preprint%20DOI-10.5281%2Fzenodo.24161471-blue)](https://doi.org/10.5281/zenodo.24161471)
@@ -13,7 +13,7 @@
 
 **Preprint**: [Project-Health: Evidence-Driven Project Auditing for AI Coding Agents](https://doi.org/10.5281/zenodo.24161471)
 
-**One line: recommended for enterprise project construction and routine maintenance, and suitable for everyday use; evidence-driven audits and delivery acceptance that surface issues blocking release, handover, or delivery.**
+**One line: Project Health professional edition is recommended for enterprise project construction and routine maintenance, and suitable for everyday use; evidence-driven audits and delivery acceptance surface issues blocking release, handover, or delivery.**
 
 **Everyday use is welcome too**: you do not need to know code, build systems, or audit terminology. If you can use an agent, you can ask for a check in plain language; the agent runs it and explains the technical evidence.
 
@@ -31,7 +31,7 @@ Use it for enterprise project construction and routine maintenance, before relea
 
 Quick navigation: [Quick start](#quick-start) · [Which edition](#which-edition) · [What it's for](#what-its-for) · [What it caught](#what-it-caught-a-real-two-pass-health-check) · [Triggers](#triggers) · [Self-check](#self-check) · [Citation](#citation) · [License](#license)
 
-Repository links: [Source](https://github.com/Fallen-leaves089/project-health) · [Releases](https://github.com/Fallen-leaves089/project-health/releases/latest) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/Fallen-leaves089/project-health/issues) · [Contributing](CONTRIBUTING.en.md) · [Security](SECURITY.md)
+Repository links: [Source](https://github.com/Fallen-leaves089/project-health) · [Download](https://github.com/Fallen-leaves089/project-health/releases/latest) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/Fallen-leaves089/project-health/issues) · [Contributing](CONTRIBUTING.en.md) · [Security](SECURITY.md)
 
 ## Quick start
 
@@ -216,7 +216,7 @@ The redaction scanner does not rely on an extension allowlist: every non-binary 
 
 ## Download and signatures
 
-Download official artifacts from [GitHub Releases](https://github.com/Fallen-leaves089/project-health/releases): `project-health-<version>.zip`, `SHA256SUMS`, `SHA256SUMS.sig`, `allowed_signers`, and `release-signing-key.pub`.
+Download official artifacts from the [GitHub download page](https://github.com/Fallen-leaves089/project-health/releases): `project-health-<version>.zip`, `SHA256SUMS`, `SHA256SUMS.sig`, `allowed_signers`, and `release-signing-key.pub`.
 
 Check the public-key fingerprint first:
 

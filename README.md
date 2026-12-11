@@ -5,7 +5,7 @@
 [![Author](https://img.shields.io/badge/author-fallen--leaves-181717?logo=github&logoColor=white)](https://github.com/Fallen-leaves089)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--8897--4831-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0005-8897-4831)
 [![License](https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-orange.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Fallen-leaves089/project-health?label=release)](https://github.com/Fallen-leaves089/project-health/releases/latest)
+[![Download](https://img.shields.io/github/v/release/Fallen-leaves089/project-health?label=download)](https://github.com/Fallen-leaves089/project-health/releases/latest)
 [![Verify](https://img.shields.io/github/actions/workflow/status/Fallen-leaves089/project-health/verify.yml?branch=main&label=verify&logo=github)](https://github.com/Fallen-leaves089/project-health/actions/workflows/verify.yml)
 [![Python](https://img.shields.io/badge/validation-Python%203.9%2B-blue?logo=python&logoColor=white)](#自检)
 [![Preprint DOI](https://img.shields.io/badge/Preprint%20DOI-10.5281%2Fzenodo.24161471-blue)](https://doi.org/10.5281/zenodo.24161471)
@@ -13,7 +13,7 @@
 
 **预印本**：[Project-Health：面向 AI 编码代理的证据驱动项目审计方法](https://doi.org/10.5281/zenodo.24161471)
 
-**一句话：推荐用于企业项目的建设与日常维护，也适合普通人日常使用；通过证据驱动的审计与交付验收，找出会阻断上线、交接或交付的问题。**
+**Project Health 专业版：推荐用于企业项目的建设与日常维护，也适合普通人日常使用；通过证据驱动的审计与交付验收，找出会阻断上线、交接或交付的问题。**
 
 **普通人日常使用也没问题**：不需要自己懂代码、构建或审计术语。只要能使用 Agent，就可以用日常语言发起检查；执行和证据核对由 Agent 完成，报告会解释技术结论。
 
@@ -31,7 +31,7 @@
 
 快速导航：[30 秒开始](#30-秒开始) · [怎么选版本](#怎么选版本) · [主要用途](#主要用途) · [真实收益](#真实收益) · [触发方式](#触发方式) · [自检](#自检) · [引用](#引用) · [许可](#许可)
 
-仓库入口：[源码](https://github.com/Fallen-leaves089/project-health) · [发布下载](https://github.com/Fallen-leaves089/project-health/releases/latest) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/Fallen-leaves089/project-health/issues) · [参与贡献](CONTRIBUTING.md) · [安全策略](SECURITY.md)
+仓库入口：[源码](https://github.com/Fallen-leaves089/project-health) · [下载](https://github.com/Fallen-leaves089/project-health/releases/latest) · [更新记录](CHANGELOG.md) · [问题反馈](https://github.com/Fallen-leaves089/project-health/issues) · [参与贡献](CONTRIBUTING.md) · [安全策略](SECURITY.md)
 
 ## 30 秒开始
 
@@ -216,7 +216,7 @@ Windows PowerShell 版使用 `scripts/check-redaction.ps1`；完整命令见 `SA
 
 ## 下载与签名
 
-正式下载请从 [GitHub Releases](https://github.com/Fallen-leaves089/project-health/releases) 获取，并同时下载 `project-health-<version>.zip`、`SHA256SUMS`、`SHA256SUMS.sig`、`allowed_signers` 和 `release-signing-key.pub`。
+正式下载请从 [GitHub 下载页](https://github.com/Fallen-leaves089/project-health/releases) 获取，并同时下载 `project-health-<version>.zip`、`SHA256SUMS`、`SHA256SUMS.sig`、`allowed_signers` 和 `release-signing-key.pub`。
 
 先核对公钥指纹：
 
