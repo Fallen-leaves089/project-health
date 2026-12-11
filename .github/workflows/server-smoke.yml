@@ -2,6 +2,8 @@ name: Verify server playbooks
 
 on:
   push:
+    branches:
+      - main
     paths:
       - "references/linux-server-pitfalls*.md"
       - "references/windows-pitfalls*.md"

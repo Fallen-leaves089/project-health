@@ -840,6 +840,9 @@ class UntrustedTargetContractTests(unittest.TestCase):
                 self.assertIn(phrase, windows)
 
         workflow = read_text(".github/workflows/server-smoke.yml")
+        push_trigger = workflow.split("push:", 1)[1].split("pull_request:", 1)[0]
+        self.assertIn("branches:", push_trigger)
+        self.assertIn("- main", push_trigger)
         for phrase in (
             "name: Linux server / hosted baseline",
             "vars.LINUX_SERVER_RUNNER || 'ubuntu-24.04'",
