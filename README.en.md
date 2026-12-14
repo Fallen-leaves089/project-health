@@ -23,7 +23,7 @@ Use it for enterprise project construction and routine maintenance, before relea
 
 > Read-only by default during review. Report first; do not change code without an explicit instruction.
 
-> **Official marketplace release**: The “零信任实测取证” series is published in the WorkBuddy Public Skill Marketplace and includes the main project, Lite, and Mac editions. This page covers the main project.
+> **Official marketplace release**: The “零信任实测取证” series is published in the WorkBuddy Public Skill Marketplace and includes the main project, Lite, and Mac editions. This page covers the main project. Skill ID to claim: `os_6c85e59214215f73`.
 
 ## Which edition
 

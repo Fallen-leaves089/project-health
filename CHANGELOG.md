@@ -4,7 +4,7 @@
 
 ### 中文
 
-- 在中英文 README 写明 WorkBuddy 公共技能市场已发布「零信任实测取证」系列，包含主项目、轻量版和 Mac 版。
+- 在中英文 README 写明 WorkBuddy 公共技能市场已发布「零信任实测取证」系列，包含主项目、轻量版和 Mac 版，并记录需要认领的 Skill ID `os_6c85e59214215f73`。
 - 在中英文 README 增加 evidence-first 设计动机，说明为何用可读取、可复现的证据补足“人盯不住”的监督缺口，而不是再叠一层 AI 硬闸门。
 - 将 CI 必需检查名称与 runner 镜像标签解耦，改用固定平台名称；托管 runner 可通过仓库 Actions 变量覆盖，未配置时使用原有默认镜像。
 - 服务器冒烟的功能分支验证只由 PR 触发，避免同一次提交被 `push` 和 `pull_request` 重复执行。
@@ -12,7 +12,7 @@
 
 ### English
 
-- Note in both READMEs that the WorkBuddy Public Skill Marketplace now publishes the “零信任实测取证” series, covering the main project, Lite, and Mac editions.
+- Note in both READMEs that the WorkBuddy Public Skill Marketplace now publishes the “零信任实测取证” series, covering the main project, Lite, and Mac editions, and record the Skill ID `os_6c85e59214215f73` to claim.
 - Add the evidence-first design motivation to both READMEs, explaining why readable and reproducible evidence fills the "no human watching" gap instead of adding another AI hard gate.
 - Decouple required CI check names from runner image labels and use stable platform names. Hosted runners can be overridden with repository Actions variables and fall back to the existing defaults when unset.
 - Trigger feature-branch server smoke only from pull requests so a single commit is not run twice through both `push` and `pull_request`.
