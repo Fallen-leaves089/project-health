@@ -2,6 +2,14 @@
 
 [中文](README.md) | [English](README.en.md)
 
+<h2><img src="assets/workbuddy-marketplace-heading.svg" alt="Official marketplace release: 零信任实测取证" width="760"></h2>
+
+- **Marketplace**: WorkBuddy Public Skill Marketplace
+- **Status**: Published
+- **Series**: 零信任实测取证
+- **Editions**: Main project / Lite / Mac
+- **Main-project Skill ID to claim**: `os_6c85e59214215f73`
+
 [![Author](https://img.shields.io/badge/author-fallen--leaves-181717?logo=github&logoColor=white)](https://github.com/Fallen-leaves089)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--8897--4831-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0005-8897-4831)
 [![License](https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-orange.svg)](LICENSE)
@@ -22,8 +30,6 @@ Use it for enterprise project construction and routine maintenance, before relea
 > **Boundary**: Code generation is handled by the host agent; this skill does not replace that capability. It verifies generated results with evidence checks, real regressions, and delivery acceptance. It does not promise zero defects, but it can significantly reduce detectable defects within the checks it covers. Actual results depend on the project baseline, agent capability, test coverage, and execution depth.
 
 > Read-only by default during review. Report first; do not change code without an explicit instruction.
-
-> **Official marketplace release**: The “零信任实测取证” series is published in the WorkBuddy Public Skill Marketplace and includes the main project, Lite, and Mac editions. This page covers the main project. Skill ID to claim: `os_6c85e59214215f73`.
 
 ## Which edition
 
