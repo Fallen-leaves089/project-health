@@ -4,11 +4,11 @@
 
 ### 中文
 
-- 将「零信任实测取证」的 WorkBuddy 市场信息提升为 README 顶部的红色标题区，并用结构化字段列出市场、状态、系列、三个版本和主项目认领 Skill ID；纯文本字段仍可直接检索。
+- 在 README 顶部只保留「零信任实测取证」的市场、状态、系列、包含版本和主项目认领五个纯文本字段；状态记为“已驳回”，移除红色标题图和其他说明。
 
 ### English
 
-- Promote the WorkBuddy marketplace information for “零信任实测取证” to a red-titled section at the top of both READMEs, with structured plain-text fields for the marketplace, status, series, three editions, and main-project Skill ID to claim.
+- Keep only five plain-text fields at the top of both READMEs for “零信任实测取证”: marketplace, status, series, included editions, and the main-project claim. Record the status as rejected and remove the red heading image and other explanatory text.
 
 ## 1.5.4 - 2026-12-14
 
