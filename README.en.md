@@ -23,6 +23,8 @@ Use it for enterprise project construction and routine maintenance, before relea
 
 > Read-only by default during review. Report first; do not change code without an explicit instruction.
 
+> **Official marketplace release**: The “零信任实测取证” series is published in the WorkBuddy Public Skill Marketplace and includes the main project, Lite, and Mac editions. This page covers the main project. Skill ID to claim: `os_6c85e59214215f73`.
+
 ## Which edition
 
 - **Enterprise project construction and routine maintenance, deep audits, evidence chains, real regression, or delivery acceptance**: use this skill; everyday users can choose it too.
@@ -286,7 +288,7 @@ Use the [commercial license templates](commercial/README.en.md) for the agreemen
 ## Version
 
 - Full changelog: [CHANGELOG.md](CHANGELOG.md)
-- Version: 1.5.2
+- Version: 1.5.4
 - Internal source date: 2026-09-04
 - Public release: 2026-11-04
 - Security fix: 2026-11-07
