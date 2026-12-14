@@ -2,6 +2,14 @@
 
 [中文](README.md) | [English](README.en.md)
 
+<h2><img src="assets/workbuddy-marketplace-heading.svg" alt="官方市场版本：零信任实测取证" width="760"></h2>
+
+- **市场**：WorkBuddy 公共技能市场
+- **状态**：已发布
+- **系列**：零信任实测取证
+- **包含版本**：主项目 / 轻量版 / Mac 版
+- **主项目认领 Skill ID**：`os_6c85e59214215f73`
+
 [![Author](https://img.shields.io/badge/author-fallen--leaves-181717?logo=github&logoColor=white)](https://github.com/Fallen-leaves089)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--8897--4831-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0005-8897-4831)
 [![License](https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-orange.svg)](LICENSE)
@@ -22,8 +30,6 @@
 > **边界**：代码生成由宿主 Agent 完成，本 Skill 不替代生成能力；它负责对生成结果做证据检查、真实回归和交付验收。它不承诺零缺陷，但在覆盖到的检查面上可以显著降低可检测缺陷。实际效果取决于项目基线、Agent 能力、测试覆盖和执行深度。
 
 > 检查阶段默认只读。发现问题先报告，不擅自改代码。
-
-> **官方市场版本**：WorkBuddy 公共技能市场已发布「零信任实测取证」系列，包含主项目、轻量版和 Mac 版。本页介绍其中的主项目。需要认领的 Skill ID：`os_6c85e59214215f73`。
 
 ## 怎么选版本
 
