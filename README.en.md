@@ -2,12 +2,6 @@
 
 [中文](README.md) | [English](README.en.md)
 
-- **Marketplace**: WorkBuddy Public Skill Marketplace
-- **Status**: Rejected
-- **Series**: 零信任实测取证
-- **Editions**: Main project / Lite / Mac
-- **Main-project claim**: `os_6c85e59214215f73`
-
 [![Author](https://img.shields.io/badge/author-fallen--leaves-181717?logo=github&logoColor=white)](https://github.com/Fallen-leaves089)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--8897--4831-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0005-8897-4831)
 [![License](https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-orange.svg)](LICENSE)
