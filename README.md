@@ -2,12 +2,6 @@
 
 [中文](README.md) | [English](README.en.md)
 
-- **市场**：WorkBuddy 公共技能市场
-- **状态**：已驳回
-- **系列**：零信任实测取证
-- **包含版本**：主项目 / 轻量版 / Mac 版
-- **主项目认领**：`os_6c85e59214215f73`
-
 [![Author](https://img.shields.io/badge/author-fallen--leaves-181717?logo=github&logoColor=white)](https://github.com/Fallen-leaves089)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--8897--4831-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0005-8897-4831)
 [![License](https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-orange.svg)](LICENSE)
